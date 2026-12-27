@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: customer-api-deployment
+
+spec:
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: customer-api
+
+  template:
+    metadata:
+      labels:
+        app: customer-api
+
+    spec:
+      containers:
+        - name: customer-api
+          image: customer-api:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
